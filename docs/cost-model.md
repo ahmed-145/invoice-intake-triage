@@ -13,8 +13,8 @@ From `runs/2026-12-09-run-1/metrics.json`:
 | PDF attachments read | 25 |
 | Wall clock | 1.785 s |
 | CPU time | 0.113 s |
-| Per-invoice latency p50 | 8.76 ms |
-| Per-invoice latency p95 | 770.05 ms |
+| Per-invoice latency p50 | 7.91 ms |
+| Per-invoice latency p95 | 770.20 ms |
 | Retries | 4 attempts of extra work (2 dead letters, 3 attempts each) |
 | Ledger after the batch | 49,152 bytes for 25 invoice rows |
 
