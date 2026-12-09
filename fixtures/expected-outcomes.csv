@@ -1,0 +1,27 @@
+email,invoice_no,supplier,total,currency,expected_status,expected_reason,note
+001-INV-2026-1101.eml,INV-2026-1101,Nile Textiles Co,4788.00,EGP,POSTED,,
+002-INV-2026-1102.eml,INV-2026-1102,Cairo Print & Packaging,14193.00,EGP,PENDING_APPROVAL,ABOVE_APPROVAL_THRESHOLD,"clean but above the 10,000 EGP threshold"
+003-INV-2026-1103.eml,INV-2026-1103,Delta Plastics Industries,3534.00,EGP,POSTED,,
+004-INV-2026-1104.eml,INV-2026-1104,Nile Textiles Co,9975.00,EGP,POSTED,,
+005-INV-2026-1105.eml,INV-2026-1105,Alexandria Fasteners,2257.20,EGP,POSTED,,
+006-INV-2026-1106.eml,INV-2026-1106,Cairo Print & Packaging,7182.00,EGP,POSTED,,
+007-INV-2026-1107.eml,INV-2026-1107,Red Sea Electronics,17100.00,EGP,PENDING_APPROVAL,ABOVE_APPROVAL_THRESHOLD,largest invoice of the batch
+008-INV-2026-1108.eml,INV-2026-1108,Delta Plastics Industries,2736.00,EGP,POSTED,,
+009-INV-2026-1109.eml,INV-2026-1109,Alexandria Fasteners,6384.00,EGP,POSTED,,
+010-INV-2026-1110.eml,INV-2026-1110,Nile Textiles Co,11286.00,EGP,PENDING_APPROVAL,ABOVE_APPROVAL_THRESHOLD,clean but above the threshold
+011-INV-2026-1111.eml,INV-2026-1111,Red Sea Electronics,5415.00,EGP,POSTED,,
+012-INV-2026-1112.eml,INV-2026-1112,Delta Plastics Industries,8892.00,EGP,POSTED,,
+013-INV-2026-1102.eml,INV-2026-1102,Cairo Print & Packaging,6840.00,EGP,EXCEPTION,DUPLICATE_INVOICE,"same invoice number as #2, different amount"
+014-INV-2026-1131.eml,INV-2026-1131,Horus Trading LLC,3990.00,EGP,EXCEPTION,UNKNOWN_SUPPLIER,supplier not in master data
+015-INV-2026-1132.eml,INV-2026-1132,Alexandria Fasteners,11300.00,EGP,EXCEPTION,VAT_RATE_MISMATCH,13% VAT charged instead of 14%
+016-INV-2026-1133.eml,INV-2026-1133,Nile Textiles Co,5800.00,EGP,EXCEPTION,ARITHMETIC_MISMATCH,subtotal + VAT does not equal the stated total
+017-INV-2026-1134.eml,INV-2026-1134,Delta Plastics Industries,2280.00,EGP,EXCEPTION,PO_NOT_FOUND,references a PO that does not exist
+018-INV-2026-1135.eml,INV-2026-1135,Cairo Print & Packaging,4500.00,EGP,EXCEPTION,OVER_PO_TOLERANCE,"PO-1007 only has 3,000.00 EGP open"
+019-INV-2026-1136.eml,INV-2026-1136,Red Sea Electronics,1710.00,EGP,EXCEPTION,MISSING_PO,no PO reference on the invoice
+020-INV-2026-1137.eml,INV-2026-1137,Nile Textiles Co,2964.00,EGP,DEAD_LETTER,NO_TEXT_LAYER,"scanned image, no text layer, OCR not configured"
+021-INV-2026-1138.eml,INV-2026-1138,Delta Plastics Industries,2052.00,EGP,DEAD_LETTER,CORRUPT_ATTACHMENT,attachment truncated in transit
+022-INV-2026-1139.eml,INV-2026-1139,Cairo Print & Packaging,5700.00,EGP,EXCEPTION,DATE_OUT_OF_WINDOW,dated in the future
+023-INV-2026-1140.eml,INV-2026-1140,Nile Textiles Co,1710.00,EGP,EXCEPTION,PO_CLOSED,PO-1008 is closed
+024-INV-2026-1141.eml,INV-2026-1141,Red Sea Electronics,2280.00,USD,EXCEPTION,CURRENCY_MISMATCH,USD invoice against an EGP purchase order
+025-INV-2026-1142.eml,INV-2026-1142,Alexandria Fasteners,4788.00,EGP,EXCEPTION,NO_PDF_ATTACHMENT,spreadsheet instead of a PDF
+026-redelivery-INV-2026-1101.eml,INV-2026-1101,Nile Textiles Co,4788.00,EGP,SKIPPED_DUPLICATE_DELIVERY,,"identical bytes to 001, must not post twice"
