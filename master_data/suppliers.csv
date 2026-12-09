@@ -1,0 +1,6 @@
+supplier_id,name,tax_id,vat_rate,payment_terms_days,email_domain
+SUP-001,Nile Textiles Co,512-345-678,0.14,30,niletextiles.example
+SUP-002,Cairo Print & Packaging,514-220-119,0.14,45,cairopriant.example
+SUP-003,Delta Plastics Industries,517-884-203,0.14,30,deltaplastics.example
+SUP-004,Alexandria Fasteners,519-117-462,0.14,60,alexfasteners.example
+SUP-005,Red Sea Electronics,521-663-908,0.14,30,redseaelectronics.example
