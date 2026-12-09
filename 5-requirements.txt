@@ -1,0 +1,3 @@
+# Runtime: Python 3.10+, standard library only, plus poppler-utils (pdftotext) on the host.
+# reportlab is needed only to generate the synthetic invoice PDFs for the demo and the tests.
+reportlab>=3.6,<4

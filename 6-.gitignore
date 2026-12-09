@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+inbox/
+ledger/
+*.db
+.DS_Store
