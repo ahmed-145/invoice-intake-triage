@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install poppler for pdftotext
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Run the batch end to end
+        run: |
+          python -m invoice_triage.make_fixtures --inbox inbox
+          python -m invoice_triage.pipeline run --inbox inbox --run-id ci-run --as-of 2026-12-09 --threshold 10000
+          python -m invoice_triage.pipeline run --inbox inbox --run-id ci-rerun --as-of 2026-12-09 --threshold 10000
