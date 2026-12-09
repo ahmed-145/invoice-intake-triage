@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-12-09-run-1",
+  "as_of": "2026-12-09",
+  "threshold_egp": 10000.0,
+  "emails": 26,
+  "attachments": 25,
+  "posted": 9,
+  "pending_approval": 3,
+  "exceptions": 11,
+  "dead_letters": 2,
+  "skipped_duplicate_delivery": 1,
+  "retries_used": 4,
+  "wall_clock_s": 1.785,
+  "cpu_s": 0.113,
+  "latency_p50_ms": 7.91,
+  "latency_p95_ms": 770.2,
+  "latency_max_ms": 771.85,
+  "ledger_bytes": 49152,
+  "ledger_rows": 25
+}
