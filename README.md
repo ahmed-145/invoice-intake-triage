@@ -110,7 +110,7 @@ Machine numbers from `runs/2026-12-09-run-1/metrics.json`:
 | Emails processed | 26 |
 | Wall clock | 1.79 s |
 | CPU time | 0.11 s |
-| Per-invoice latency p50 / p95 | 8.8 ms / 770 ms |
+| Per-invoice latency p50 / p95 | 7.9 ms / 770 ms |
 | Retries used | 4 (two dead letters, 3 attempts each) |
 | Ledger size after the batch | 48 KB for 25 invoices |
 
