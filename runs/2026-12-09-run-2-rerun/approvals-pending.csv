@@ -1,0 +1,2 @@
+invoice_no,supplier_id,supplier_name,invoice_date,subtotal,vat,total,currency,po_number,status,reason_code,source_email,attempts,processed_at
+INV-2026-1110,SUP-001,Nile Textiles Co,2026-11-29,9900.0,1386.0,11286.0,EGP,PO-1001,PENDING_APPROVAL,ABOVE_APPROVAL_THRESHOLD,010-INV-2026-1110.eml,1,2026-12-09T19:38:19+00:00
