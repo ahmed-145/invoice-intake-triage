@@ -1,0 +1,11 @@
+po_number,supplier_id,currency,open_amount,status,description
+PO-1001,SUP-001,EGP,60000.00,open,Raw cotton yarn - Q4 replenishment
+PO-1002,SUP-002,EGP,40000.00,open,Printed cartons - Q4
+PO-1003,SUP-003,EGP,20000.00,open,HDPE resin - November
+PO-1004,SUP-004,EGP,15000.00,open,Fasteners - November
+PO-1005,SUP-005,EGP,30000.00,open,LED modules - November
+PO-1006,SUP-003,EGP,12000.00,open,PP film - December
+PO-1007,SUP-002,EGP,3000.00,open,Signage print run
+PO-1008,SUP-001,EGP,5000.00,closed,Yarn - October, fully invoiced
+PO-1009,SUP-005,EGP,20000.00,open,LED modules - December
+PO-1010,SUP-002,EGP,20000.00,open,Carton reprint
