@@ -1,9 +1,12 @@
 # Invoice intake and three-way match
 
+A distributor’s accounts payable team retypes supplier invoices from email and checks each one against an open purchase order.  
+A duplicate invoice, an incorrect VAT charge, or a bill above the remaining PO balance can slip into the ledger.
+
 A working automation for the most repetitive job in a small distributor's back office: turning
 supplier invoice emails into posted, matched ledger entries, and holding the ones that need a person.
 
-**This is a reference build on synthetic data.** No client, no company, no testimonial. Every number
+**The demo runs on a synthetic inbox with fake suppliers and invoices, so it is a worked example rather than a production system.** No client, no company, no testimonial. Every number
 in this README comes from the recorded run committed in `runs/`, and you can reproduce all of it
 with `make demo`.
 
@@ -34,6 +37,22 @@ the expensive mistakes come from: a duplicate payment, a 13% VAT line, an invoic
 closed PO.
 
 ## What the pipeline does
+
+```mermaid
+flowchart TD
+    A["Local inbox of .eml files"] --> B{"PDF attached?"}
+    B -->|No| E["Exception with reason"]
+    B -->|Yes| C{"Attachment hash already in ledger?"}
+    C -->|Yes| S["Skip duplicate delivery"]
+    C -->|No| D["Extract labelled fields with pdftotext"]
+    D -->|Unreadable after 3 attempts| F["Dead letter"]
+    D -->|Readable| G["Validate fields, supplier, VAT and purchase order"]
+    G -->|First failed check| E
+    G -->|Valid and below EGP 10,000| L["Post invoice and draw down PO in one SQLite transaction"]
+    G -->|Valid and at least EGP 10,000| H["Reserve PO value and await approval"]
+    H -->|Approve with single-use token| L
+    H -->|Reject| R["Record rejection and reason"]
+```
 
 ```
  inbox/*.eml
@@ -167,7 +186,7 @@ Re-running the inbox therefore does nothing at all:
 | Skipped as duplicate delivery | 1 | 26 |
 | PO-1001 drawn | 14,763.00 EGP | 14,763.00 EGP |
 
-## Cost
+## Running cost
 
 Measured on the recorded run, priced against published rates.
 
@@ -201,11 +220,21 @@ Steps, not minutes. Nobody was timed doing this by hand, so no time saving is cl
 | Steps per invoice that reaches a person | 11 | 3 (read the reason, open the PDF, decide) |
 | Total human steps | 275 | 48 |
 
-227 of 275 steps removed (83%). The 48 that remain are the ones that should stay human: 11 failed a
+227 of 275 manual steps removed in the fixture scenario, counted as steps, not time. The 48 that remain are the ones that should stay human: 11 failed a
 check, 2 were unreadable, 3 were clean but above the value threshold. Two of the 11 are data
 problems rather than software problems (one supplier is missing from master data, one is invoicing
 at 13% VAT). Fixing those removes two decisions a month, and the pipeline would still hold both
 invoices if the master data went wrong again.
+
+## Results and how they were measured
+
+| Result | How it was measured |
+|---|---|
+| 9 posted, 3 pending approval, 11 exceptions, 2 dead letters | The first pass counted outcomes across 26 emails. One repeat delivery was skipped, leaving 25 ledger rows. The full-batch test checks each fixture against its [expected outcome](fixtures/expected-outcomes.csv). |
+| 26 deliveries skipped, 0 additional postings | The same inbox was processed against the existing ledger. PO-1001’s drawdown remained 14,763.00 EGP. [Rerun metrics](runs/2026-12-09-run-2-rerun/metrics.json) · [Run transcript](docs/run-log.md) |
+| 1.785 s elapsed, 0.113 s Python process CPU | The pipeline timed the batch with `perf_counter()` and `process_time()`. Per-item durations gave a median of 7.91 ms and a 95th percentile of 770.20 ms. Two unreadable files incurred four retries and 1.5 s of backoff. [First-pass metrics](runs/2026-12-09-run-1/metrics.json) |
+| 49,152 bytes for 25 ledger rows | The pipeline recorded the SQLite file size and row count after the first batch. [First-pass metrics](runs/2026-12-09-run-1/metrics.json) |
+| 227 of 275 manual steps removed in the fixture scenario, counted as steps, not time | The baseline counts 25 × 11 manual steps before automation and 16 × 3 review steps afterward. Human handling time was never measured. [Manual baseline](docs/manual-baseline.md) |
 
 ## Known limits
 
@@ -228,15 +257,28 @@ invoices if the master data went wrong again.
 ## Run it yourself
 
 ```bash
+git clone https://github.com/ahmed-145/invoice-intake-triage.git
+cd invoice-intake-triage
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt      # reportlab, only for generating the synthetic invoices
 sudo apt-get install -y poppler-utils # pdftotext
 
-make demo        # generate the inbox, run the batch, run it again
+make demo AS_OF=2026-12-09  # generate the inbox and run it twice using the recorded validation date
 make test        # 14 tests, including the full-batch expectation check
 ```
 
 The demo writes `runs/<run-id>/` with the digest, the run log, the metrics and the CSV exports.
+
+## Tests
+
+`make test` runs 14 tests with Python’s `unittest`. [Test suite](tests/test_pipeline.py)
+
+| Tests | What they check |
+|---|---|
+| 4 extraction tests | Read labelled fields from a PDF, recover after transient failures, and dead-letter corrupt files and scans without a text layer. |
+| 6 validation and posting tests | Post a clean invoice, catch VAT and arithmetic errors, flag an unknown supplier or closed PO, and reserve PO value while approval is pending. |
+| 3 rerun and approval tests | Replaying the inbox cannot post twice, an approval token works once, and rejecting an invoice never posts it. |
+| 1 full-batch test | Compare every synthetic invoice with its expected outcome in the fixture CSV. |
 
 ## Repo layout
 
