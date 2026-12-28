@@ -5,3 +5,7 @@ inbox/
 ledger/
 *.db
 .DS_Store
+
+# PRDs live in the private plan repo
+PRD*.md
+*prd*.md
